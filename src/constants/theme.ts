@@ -1,6 +1,8 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
+ * Design tokens for Dindevora.
+ *
+ * Colors are defined for light and dark mode. Every key exists in both themes so
+ * `ThemeColor` stays a simple union used by the themed primitives.
  */
 
 import '@/global.css';
@@ -9,22 +11,41 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#0E1020',
+    textSecondary: '#6B7189',
+    background: '#F4F5FB',
+    backgroundElement: '#FFFFFF',
+    backgroundSelected: '#EDEFF9',
+    card: '#FFFFFF',
+    border: '#E6E8F3',
+    accent: '#6C4CF1',
+    accentSoft: '#EDE9FE',
+    income: '#0E9F6E',
+    incomeSoft: '#E3F7EF',
+    expense: '#E5484D',
+    expenseSoft: '#FDE8EA',
+    onAccent: '#FFFFFF',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F4F5FB',
+    textSecondary: '#8C92A8',
+    background: '#08090F',
+    backgroundElement: '#141622',
+    backgroundSelected: '#1E2133',
+    card: '#141622',
+    border: '#232739',
+    accent: '#8B6CFF',
+    accentSoft: '#241E45',
+    income: '#34D399',
+    incomeSoft: '#12291F',
+    expense: '#FB7185',
+    expenseSoft: '#2C1520',
+    onAccent: '#FFFFFF',
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ColorScheme = keyof typeof Colors;
 
 export const Fonts = Platform.select({
   ios: {
@@ -61,5 +82,13 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Radius = {
+  sm: 10,
+  md: 16,
+  lg: 22,
+  xl: 28,
+  pill: 999,
+} as const;
+
+export const BottomTabInset = 92;
+export const MaxContentWidth = 720;

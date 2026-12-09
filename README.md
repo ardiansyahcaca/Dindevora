@@ -1,56 +1,59 @@
-# Welcome to your Expo app 👋
+# Dindevora
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A calm, local-first personal finance app built with Expo and React Native.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Record income and expenses with a free-text activity — no fixed categories.
+- Quick activity suggestions based on what you have typed before.
+- One monthly spending budget with a progress indicator.
+- Monthly statistics grouped by activity.
+- Browse history per month with totals for income, spending, and net.
+- Export a full JSON backup (transactions + budget) or a CSV for spreadsheets,
+  and restore a JSON backup from the Settings screen.
+- Swipe a transaction to delete it; tap it to edit.
+- All data is saved locally on the device with AsyncStorage, so history survives
+  closing and reopening the app.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Open the QR code with Expo Go, or press `a` / `i` / `w` for Android, iOS, or web.
 
-### Other setup steps
+```bash
+npx expo lint   # lint
+npx tsc --noEmit  # typecheck
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## How data is stored
 
-## Learn more
+Transactions and the monthly budget are saved automatically to the device:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `dindevora.transactions.v2`
+- `dindevora.budget.v2`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Older data from the category-based version is migrated automatically the first
+time the app opens. Uninstalling the app removes local data unless the device
+has an app-data backup enabled. There is no account or cloud sync; the app is
+designed to work offline per installation.
 
-## Join the community
+Open **Pengaturan** from the gear icon on the home screen to:
 
-Join our community of developers creating universal apps.
+- export a JSON backup that can be imported back later,
+- export transactions as CSV for Excel or Google Sheets,
+- restore a JSON backup (this replaces the current data on the device).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Importing only accepts the JSON backup; CSV is intended for spreadsheet use.
+On Android and iOS the file is saved through the system share sheet, while on
+web it downloads directly.
+
+## Stack
+
+- Expo SDK 58 + Expo Router
+- React Native 0.88 + TypeScript
+- React Native Reanimated, Gesture Handler, SVG
+- AsyncStorage for persistence
