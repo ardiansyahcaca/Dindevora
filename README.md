@@ -1,59 +1,157 @@
 # Dindevora
 
-A calm, local-first personal finance app built with Expo and React Native.
+### Manage Your Money, Understand Your Future.
 
-## Features
+Dindevora is a personal finance management application designed to help users track their income, manage expenses, monitor their balance, and understand their financial activities.
 
-- Record income and expenses with a free-text activity — no fixed categories.
-- Quick activity suggestions based on what you have typed before.
-- One monthly spending budget with a progress indicator.
-- Monthly statistics grouped by activity.
-- Browse history per month with totals for income, spending, and net.
-- Export a full JSON backup (transactions + budget) or a CSV for spreadsheets,
-  and restore a JSON backup from the Settings screen.
-- Swipe a transaction to delete it; tap it to edit.
-- All data is saved locally on the device with AsyncStorage, so history survives
-  closing and reopening the app.
+With a simple and intuitive interface, Dindevora makes personal financial management more organized and accessible.
 
-## Run
+---
+
+## Overview
+
+Managing personal finances can be challenging without proper tracking.
+
+Dindevora provides a centralized place to record financial transactions and monitor your financial condition, helping you become more aware of your spending habits.
+
+---
+
+## Core Features
+
+### Dashboard
+- View your current financial balance.
+- Monitor total income and expenses.
+- Get an overview of financial activities.
+- Review recent transactions.
+
+### Transaction Management
+- Record income transactions.
+- Record expense transactions.
+- Organize transactions by category.
+- Manage financial records.
+
+### Financial Overview
+- Monitor your financial activity.
+- Understand income and expense patterns.
+- Review your financial reports.
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React Native | Mobile application framework |
+| Expo | Development and build platform |
+| TypeScript | Type-safe development |
+| Expo Router | Application navigation |
+| React Native Reanimated | Animations |
+| AsyncStorage | Local data persistence |
+
+---
+
+## Design Philosophy
+
+Dindevora focuses on a clean, modern, and intuitive financial experience.
+
+The design emphasizes:
+
+- Minimal and organized layouts.
+- Clear financial information hierarchy.
+- Consistent typography.
+- Intuitive navigation.
+- Smooth and subtle animations.
+- A comfortable user experience.
+
+---
+
+## Screenshots
+
+Application screenshots will be added here.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Expo Go
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/ardiansyahcaca/Dindevora.git
+```
+
+### Navigate to the Project
+
+```bash
+cd Dindevora
+```
+
+### Install Dependencies
 
 ```bash
 npm install
+```
+
+### Start Development Server
+
+```bash
 npx expo start
 ```
 
-Open the QR code with Expo Go, or press `a` / `i` / `w` for Android, iOS, or web.
+Scan the QR code using Expo Go to run the application on your Android device.
 
-```bash
-npx expo lint   # lint
-npx tsc --noEmit  # typecheck
+---
+
+## Project Structure
+
+```text
+Dindevora/
+├── app/
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── services/
+│   ├── constants/
+│   ├── types/
+│   └── utils/
+├── assets/
+├── app.json
+├── package.json
+└── tsconfig.json
 ```
 
-## How data is stored
+The project structure may evolve as development progresses.
 
-Transactions and the monthly budget are saved automatically to the device:
+---
 
-- `dindevora.transactions.v2`
-- `dindevora.budget.v2`
+## Download
 
-Older data from the category-based version is migrated automatically the first
-time the app opens. Uninstalling the app removes local data unless the device
-has an app-data backup enabled. There is no account or cloud sync; the app is
-designed to work offline per installation.
+Android application builds will be available through the [GitHub Releases](https://github.com/ardiansyahcaca/Dindevora/releases) page.
 
-Open **Pengaturan** from the gear icon on the home screen to:
+---
 
-- export a JSON backup that can be imported back later,
-- export transactions as CSV for Excel or Google Sheets,
-- restore a JSON backup (this replaces the current data on the device).
+## Developer
 
-Importing only accepts the JSON backup; CSV is intended for spreadsheet use.
-On Android and iOS the file is saved through the system share sheet, while on
-web it downloads directly.
+**Ardiansyah Caca**
 
-## Stack
+GitHub: [@ardiansyahcaca](https://github.com/ardiansyahcaca)
 
-- Expo SDK 58 + Expo Router
-- React Native 0.88 + TypeScript
-- React Native Reanimated, Gesture Handler, SVG
-- AsyncStorage for persistence
+---
+
+## License
+
+See the LICENSE file for details.
+
+---
+
+<p align="center">
+  <strong>Dindevora</strong>
+  <br />
+  Manage Your Money, Understand Your Future.
+</p>
